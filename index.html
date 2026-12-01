@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B6IItYsNKpATkJNJF0M5r2lICt1hAYws0ZOTjJeYqrc=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oMPF6HwAt0Lx6lNOr00VggYXshumlN7wGQiyfuMbYn8=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
@@ -113,6 +113,17 @@ h1{font-weight:300;font-size:1.875rem;line-height:1.1;margin:0;letter-spacing:-.
 .m-fly h1{opacity:0}
 .pane.m-fwd,.pane.m-back{animation-duration:.3s}
 .pane .tile,.pane .tile.unk{animation:rise .42s var(--ease) backwards;animation-delay:calc(var(--i,0) * 38ms)}
+/* Ankomst i slag: sektionerne lander efter hinanden i stedet for samlet.
+   190 ms = 5 x flisetrinnet. 38 ms mellem sektioner er maalt usynligt, fordi et glid varer 360 ms,
+   saa forskydningen ville overlappe ~90 %. Afstand MELLEM sektioner og trin INDE i en kaskade
+   er ikke samme stoerrelse. Panoramatitlen holdes ude: den er det stille, slagene laeses imod. */
+.b-1{animation-delay:190ms}
+.b-2{animation-delay:380ms}
+.pane.b-3{animation-delay:570ms}
+.pane.b-3 .tile,.pane.b-3 .tile.unk{animation-delay:calc(570ms + var(--i,0) * 38ms)}
+/* Fra vaelgeren flyver navnet, saa tekstspalten maa ikke bevaege sig - flyveren maaler den.
+   Billedet glider for sig selv i stedet. */
+.hero.m-fly.pickin .ph{animation:inR .36s var(--ease) both}
 .pane.still .tile,.pane.still .tile.unk{animation:none}
 .pano .nm.settle{animation:settle .55s var(--ease) both}
 .pano .nm.slideL{animation:inL .4s var(--ease) both}
@@ -376,11 +387,48 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .pause .fphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,#120f0c 98%)}
 .pause .fphoto img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) sepia(.25) contrast(1.05);animation:kenburns var(--pdur,9s) ease-out both}
 .pause .hint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#7d7264;z-index:3;animation:hintOut 6s ease both}
+/* ---- Mosaikbaggrunden. Erstatter navnevæggen, den ligger aldrig oven i den.
+   Fliserne ER familien: ét felt pr. person, fotografi hvor der er et, ellers
+   personens egen tegning. Bevidst en ANDEN pulje end oplåsningens flisevæg,
+   som trækker fra alle 90 tegninger i avatars.json. ---- */
+.pause .mosaic{position:absolute;inset:0;z-index:0;overflow:hidden}
+.pause .mt{position:absolute;overflow:hidden}
+.pause .mt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.35) sepia(.25) contrast(1.05);
+  transform:scale(var(--z,1)) translate(var(--tx,0),var(--ty,0));
+  opacity:1;transition:opacity .7s ease}
+.pause .mt img.out{opacity:0}
+/* Mørkningen gør hele arbejdet for læsbarheden; en farvewash blev prøvet og valgt fra.
+   Pølen nede i venstre hjørne er dér, teksten står. */
+.pause .mdark{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(125% 95% at 6% 104%, rgba(18,15,12,.97) 0%, rgba(18,15,12,.74) 36%, rgba(18,15,12,0) 76%),
+  linear-gradient(to bottom, rgba(18,15,12,.62) 0%, rgba(18,15,12,0) 15%),
+  linear-gradient(to bottom, rgba(18,15,12,0) 38%, rgba(18,15,12,.58) 100%)}
+/* Rettelse, der gælder BEGGE baggrunde: på en faktaskærm tømmes .fphoto, men kassen
+   blev stående og malede sin ::after-gradient som et tomt mørkt rektangel. */
+.pause .fphoto:empty::after{content:none}
+/* Heltebilledet skal læses som Zunes oplyste cover, ikke som endnu en flise. */
+.pause.tiles .fphoto{background:#120f0c}
+.pause.tiles .fphoto:empty{background:none}
+.pause.tiles .fphoto img{filter:grayscale(.18) sepia(.12) contrast(1.06)}
+/* kenburns tonede BILLEDET ud over de sidste 15 %, men <img> blev i DOM'en, så
+   bunden stod tilbage som et tomt mørkt rektangel i halvandet sekund hver gang.
+   Nu toner hele kassen - bund, billede og ::after - i samme kurve, og billedet
+   beholder kun sin bevægelse. */
+@keyframes photoBed{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes kbMove{0%{transform:scale(1.18) translate(3%,2%)}100%{transform:scale(1.02) translate(-2%,-1%)}}
+.pause.tiles .fphoto.on{animation:photoBed var(--pdur,9s) ease-out both}
+.pause.tiles .fphoto.on img{animation:kbMove var(--pdur,9s) ease-out both;opacity:.85}
+/* Billedsproget får sin egen runde bund, formet efter grafikken - ikke fotoets rektangel. */
+.pause.tiles .fvis::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;
+  transform:translate(-50%,-50%);width:calc(100% + 200px);height:calc(100% + 160px);
+  background:radial-gradient(closest-side, rgba(18,15,12,.93) 0%, rgba(18,15,12,.78) 40%,
+    rgba(18,15,12,.40) 70%, transparent 100%)}
 @keyframes featName{0%{opacity:0;transform:translateX(28vw)}12%{opacity:1}30%,85%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
 @keyframes featIn{0%,8%{opacity:0}18%,85%{opacity:1}100%{opacity:0}}
 @keyframes kenburns{0%{opacity:0;transform:scale(1.18) translate(3%,2%)}12%{opacity:.85}85%{opacity:.85}100%{opacity:0;transform:scale(1.02) translate(-2%,-1%)}}
 @keyframes hintOut{0%,70%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.pause .prow.a,.pause .prow.b{animation:none}.pause .fname{animation:featIn var(--pdur,9s) ease both}.pause .fphoto img{animation:featIn var(--pdur,9s) ease both}}
+@media (prefers-reduced-motion: reduce){.pause .prow.a,.pause .prow.b{animation:none}.pause .fname{animation:featIn var(--pdur,9s) ease both}.pause .fphoto img{animation:featIn var(--pdur,9s) ease both}.pause.tiles .fphoto.on img{animation:none;opacity:.85}}
 /* ---- Fakta på pauseskærmen: billedsprog ---- */
 .pause .fvis{position:absolute;right:max(28px, env(safe-area-inset-right,0px), min(31vw,31vh));transform:translateX(50%);top:15vh;z-index:2;
  display:flex;justify-content:flex-end;pointer-events:none;
@@ -741,6 +789,66 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 @keyframes bUp{to{opacity:1;transform:none}}
 @keyframes bFin{to{opacity:1}}
 @keyframes bPop{to{opacity:1;transform:none}}
+
+/* ---- oplaasningsceremonien "aabner traeet" (splash-spec, laast 26. nov) ----
+   Fliserne tegnes af AVATARS alene: ved brandShow(true) er fotografierne endnu ikke
+   dekrypteret, og de bliver det foerst efter noeglen. Vaeggen er ceremoni, ikke en
+   statuslinje - den maa aldrig love fremdrift. */
+#loading .swall{position:absolute;inset:0;z-index:0;display:grid;grid-auto-flow:dense;
+  grid-template-columns:repeat(auto-fill,minmax(58px,1fr));grid-auto-rows:58px;gap:3px;padding:3px;overflow:hidden}
+#loading .swall i{display:block;background-size:cover;background-position:50% 20%;
+  filter:grayscale(.6) sepia(.18) contrast(1.05);opacity:0;transform:scale(.88);
+  animation:swIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes swIn{to{opacity:var(--o,.18);transform:none}}
+/* I lyst tema er tegningerne lyse paa lys bund, saa vaeggen naesten forsvinder. Fliserne
+   skal moerkne ind i siden i stedet for at lysne den: multiply + et kraftigere
+   gennemsigtighedsinterval. Temaet laeses ved koerselstid af --bg, ikke af en media query,
+   saa det ogsaa virker, naar brugeren selv har valgt lys eller moerk under indstillinger. */
+#loading .swall.lt i{mix-blend-mode:multiply;filter:grayscale(.55) sepia(.14) contrast(1.12) brightness(.88)}
+/* ET aandedrag, ingen loekke: noget der pulserer i det uendelige bliver tapet eller alarm */
+#loading .swall.breathe{animation:swBreath 2.4s ease-in-out 1 both}
+@keyframes swBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+/* Skaermen skal vaere lavet af TEMAETS egen baggrund, ikke en fast moerk farve: appen har
+   baade lyst og moerkt tema, og en haardkodet moerk vask gjorde det lyse tema til mudder
+   med det moerke ordmaerke begravet i. Derfor color-mix mod var(--bg). */
+#loading .sscrim{position:absolute;inset:0;z-index:1;background:
+  radial-gradient(78% 86% at 12% 50%,
+    color-mix(in srgb,var(--bg) 95%,transparent) 0%,
+    color-mix(in srgb,var(--bg) 82%,transparent) 52%,
+    color-mix(in srgb,var(--bg) 55%,transparent) 100%)}
+@media (min-width:700px){ #loading .sscrim{background:
+  radial-gradient(70% 90% at 22% 50%,
+    color-mix(in srgb,var(--bg) 96%,transparent) 0%,
+    color-mix(in srgb,var(--bg) 82%,transparent) 55%,
+    color-mix(in srgb,var(--bg) 48%,transparent) 100%)} }
+/* Under ceremonien erstatter etiketten forneden hente-teksten; ellers skriver
+   "Forbindelsen er langsom..." sig hen over firkanterne midt i forloebet. */
+#loading.cover .intro{display:none}
+#loading.cover .brand{position:relative;z-index:2}
+/* Fast stoerrelse paa alle skaerme - kun mosaikken vokser. JS saetter --slogo ned,
+   hvis klippet ville blive under 12 pct., saa det aldrig ligner en fejl. */
+#loading.cover .brand .bl{font-size:var(--slogo,132px);line-height:1;white-space:nowrap}
+#loading.cover .brand .bt{font-size:23px}
+#loading.cover .brand .bsq{gap:5px;margin-top:20px}
+#loading.cover .brand .bsq i{width:40px;height:40px}
+#loading .shint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
+  margin:0;text-align:center;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#7d7264;z-index:3;opacity:0;animation:bFin .7s ease .5s forwards}
+#loading .shint b{display:inline-block;width:3px;height:3px;border-radius:50%;background:#7d7264;
+  margin-left:5px;vertical-align:middle;opacity:.22;animation:sdot 1.4s ease-in-out infinite}
+#loading .shint b:nth-child(2){animation-delay:.18s}
+#loading .shint b:nth-child(3){animation-delay:.36s}
+@keyframes sdot{0%,100%{opacity:.22}50%{opacity:.9}}
+/* Afgangen: ALT roterer som eet legeme. Roteres lagene hver for sig, forskydes de fra hinanden. */
+#loading.tsOut{transform-origin:left center;animation:tsOut .25s cubic-bezier(.4,0,1,1) both}
+@keyframes tsOut{to{transform:perspective(1200px) rotateY(-74deg);opacity:0}}
+#pick.tsIn{transform-origin:left center;animation:tsIn .34s cubic-bezier(0,0,.2,1) both}
+@keyframes tsIn{from{transform:perspective(1200px) rotateY(76deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  #loading .swall i,#loading .swall.breathe,#loading .shint b{animation:none}
+  #loading .swall i{opacity:var(--o,.18);transform:none}
+  #loading.tsOut,#pick.tsIn{animation-duration:.01s}
+}
 @media (prefers-reduced-motion: reduce){ .brand .bl,.brand .bt,.brand .bsq i{animation-duration:.01s;animation-delay:.4s} }
 @media (min-width:600px){ h1{font-size:2.375rem} .hero{grid-template-columns:120px minmax(0,1fr)} .hero .ph{width:120px;height:120px} }
 </style>
@@ -898,8 +1006,9 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
     
     </div>
     <div class="spane" data-pane="pauseskærm" role="tabpanel" hidden>
-      <p class="pfnote" style="color:var(--fg)">Hele slægten glider forbi i store bogstaver med billeder og små fakta. Tryk hvor som helst for at stoppe.</p>
+      <p class="pfnote" style="color:var(--fg)">Hele slægten glider forbi i store bogstaver eller som fotomosaik med billeder og små fakta. Tryk hvor som helst for at stoppe.</p>
       <button class="primarybtn" type="button" id="pauseBtn">afspil slægten</button>
+      <div class="toggle" style="justify-content:space-between;min-height:44px"><span class="tl" id="pbgLabel">vis fotomosaik i stedet for navne</span><button class="switch" id="pbgSwitch" type="button" role="switch" aria-checked="false" aria-labelledby="pbgLabel"></button></div>
       <div class="toggle" style="justify-content:space-between;min-height:44px"><span class="tl" id="idleLabel">start af sig selv efter 2 minutter</span><button class="switch" id="idleSwitch" type="button" role="switch" aria-checked="false" aria-labelledby="idleLabel"></button></div>
       <p class="pfnote">Godt på en tablet på bordet til familiefesten. Skærmen holdes tændt, mens pauseskærmen kører.</p>
     
@@ -1097,13 +1206,75 @@ function showLock(o){
    så her venter man altid — uanset forbindelse, på enhver telefon. Hente-skærmen før låsen var forkert
    valgt: den er væk, før mærket når at begynde. CSS-animationer kører kun én gang ved indlæsning, så
    elementet klones for at spille forfra. */
-var BRANDT0=null, BRANDMIN=1650;
+var TSARRIVE=false;
+var BRANDT0=null, BRANDMIN=3500;   /* 1650 -> 3500: ceremonien, ikke rigtigt arbejde (spec laast 25. nov) */
+var SPTIMERS=[];   /* et gentryk maa ikke lade forrige forloebs timere koere videre */
+function spClear(){ SPTIMERS.forEach(clearTimeout); SPTIMERS=[]; }
+function spLater(f,ms){ SPTIMERS.push(setTimeout(f,ms)); }
+/* Flisevaeggen bag maerket. Taethedsbaseret, saa flisen er lige stor paa telefon og desktop,
+   og antallet foelger arealet. Blandede stoerrelser og gentagelser er tilladt - Bos tre
+   iagttagelser fra Zune-vaeggen. Paa en vaeg staar en tegning ikke for nogen, saa gentagelse
+   paastaar ingen identitet. */
+function splashWall(){
+  var ld=$('#loading'); if(!ld) return;
+  ['.swall','.sscrim','.shint'].forEach(function(sel){ var e=ld.querySelector(sel); if(e) e.remove(); });
+  var w=document.createElement('div'); w.className='swall';
+  var sc=document.createElement('div'); sc.className='sscrim';
+  var hint=document.createElement('p'); hint.className='shint';
+  hint.appendChild(document.createTextNode('\u00e5bner tr\u00e6et'));
+  for(var d=0;d<3;d++) hint.appendChild(document.createElement('b'));
+  ld.insertBefore(w,ld.firstChild); ld.insertBefore(sc,w.nextSibling); ld.appendChild(hint);
+  var keys=Object.keys(AVATARS||{}); if(!keys.length) return;
+  /* Lyst eller moerkt tema afgoeres af baggrundens egen lyshed - saa holder det, uanset
+     om det kommer fra telefonens indstilling eller brugerens eget valg i appen. */
+  var bgv=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  var hx=bgv.replace('#',''), lum=0.5;
+  if(hx.length===6) lum=(parseInt(hx.slice(0,2),16)*0.299+parseInt(hx.slice(2,4),16)*0.587+parseInt(hx.slice(4,6),16)*0.114)/255;
+  var LIGHT=lum>0.5, OLO=LIGHT?0.30:0.13, ORG=LIGHT?0.26:0.12;
+  if(LIGHT) w.classList.add('lt');
+  var cw=ld.clientWidth||390, ch=ld.clientHeight||760;
+  var cols=Math.max(4,Math.floor((cw-6)/61)), rows=Math.max(4,Math.ceil((ch-6)/61));
+  var cells=cols*rows, i, frag=document.createDocumentFragment(), made=[];
+  var pool=keys.slice(); for(i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  for(i=0;i<cells;i++){
+    var el=document.createElement('i');
+    var src=AVATARS[pool[i%pool.length]];
+    if(src) el.style.backgroundImage='url("'+src+'")';
+    el.style.setProperty('--o',(OLO+Math.random()*ORG).toFixed(2));
+    var r=Math.random();
+    if(r<0.07){ el.style.gridColumn='span 2'; el.style.gridRow='span 2'; }
+    else if(r<0.17){ el.style.gridColumn='span 2'; }
+    frag.appendChild(el); made.push(el);
+  }
+  w.appendChild(frag);
+  /* Fordelingen er forrest: ca. halvdelen er landet, naar maerket er faerdigt (~1570 ms),
+     resten fylder de sidste ~2 s. Det er dét, der goer anden halvdel til andet end doedtid. */
+  var order=made.map(function(_,k){ return k; });
+  for(i=order.length-1;i>0;i--){ var q=Math.floor(Math.random()*(i+1)); var u=order[i]; order[i]=order[q]; order[q]=u; }
+  order.forEach(function(idx,k){
+    var t=k/order.length;
+    made[idx].style.animationDelay=Math.round(t<0.5 ? (t/0.5)*1500 : 1500+((t-0.5)/0.5)*1750)+'ms';
+  });
+  spLater(function(){ w.classList.add('breathe'); },1600);
+  /* Vagtreglen maales, den gaettes ikke: et klip paa under 12 pct. af ordet ligner en fejl,
+     saa dér falder maerket ned paa en stoerrelse, der passer med 8 pct. luft. Enten loeber
+     ordet tydeligt ud over kanten, eller ogsaa staar det helt - aldrig midtimellem. */
+  var bl=ld.querySelector('.brand .bl');
+  if(bl){
+    document.documentElement.style.setProperty('--slogo','132px');
+    var avail=cw-32, bw=bl.getBoundingClientRect().width, over=bw-avail;
+    if(over>0 && over<bw*0.12)
+      document.documentElement.style.setProperty('--slogo',Math.round(132*avail*0.92/bw)+'px');
+  }
+}
 function brandShow(on){
   var ld=$('#loading'); if(!ld) return;
   if(on){ var b=ld.querySelector('.brand');
     if(b){ var n=b.cloneNode(true); n.classList.add('now'); b.parentNode.replaceChild(n,b); }
-    BRANDT0=Date.now(); $('#loadMsg').textContent=''; $('#lock').hidden=true; ld.classList.add('cover'); ld.hidden=false; }
-  else { BRANDT0=null; ld.classList.remove('cover'); ld.hidden=true; $('#lock').hidden=false; }
+    BRANDT0=Date.now(); $('#loadMsg').textContent=''; $('#lock').hidden=true; ld.classList.add('cover'); ld.hidden=false;
+    spClear(); splashWall(); }
+  else { BRANDT0=null; spClear(); ld.classList.remove('cover','tsOut'); ld.hidden=true; $('#lock').hidden=false;
+    ['.swall','.sscrim','.shint'].forEach(function(sel){ var e=ld.querySelector(sel); if(e) e.remove(); }); }
 }
 /* Nøglen regnes ud hurtigere, end mærket kan nå at spille — på en computer er 250.000 runder under 200 ms.
    Derfor holdes skærmen, til animationen er færdig. Det koster kun tid ved login, altså første gang,
@@ -1111,8 +1282,25 @@ function brandShow(on){
 function hideLoading(){
   var ld=$('#loading'); if(!ld||ld.hidden) return;
   var wait=BRANDT0? BRANDMIN-(Date.now()-BRANDT0) : 0;
-  var done=function(){ BRANDT0=null; ld.classList.remove('cover'); ld.hidden=true; };
-  if(wait>0) setTimeout(done,wait); else done();
+  /* Overgangen til vaelgeren er appens ENESTE turnstile, og det er det rigtige sted: et spring
+     mellem store rum. Alt, der forlader skaermen, roterer som eet legeme - derfor ligger
+     klassen paa #loading selv og ikke paa lagene indeni. Vaelgeren starter ~170 ms inde i
+     udgangen, saa de overlapper let og laeses som een doer, der drejer. */
+  var strip=function(){ ['.swall','.sscrim','.shint'].forEach(function(sel){ var e=ld.querySelector(sel); if(e) e.remove(); }); };
+  var done=function(){
+    BRANDT0=null;
+    var wasCover=ld.classList.contains('cover'), pk=$('#pick');
+    if(!wasCover || REDUCED.matches){ spClear(); ld.classList.remove('cover','tsOut'); ld.hidden=true; strip(); return; }
+    TSARRIVE=true;                       /* vaelgerens to slag springes over netop her: turnstilen ER ankomsten */
+    ld.classList.add('tsOut');
+    spLater(function(){
+      if(pk&&!pk.hidden){ pk.classList.remove('tsIn'); void pk.offsetWidth; pk.classList.add('tsIn');
+        spLater(function(){ pk.classList.remove('tsIn'); TSARRIVE=false; },420); }
+      else TSARRIVE=false;
+    },170);
+    spLater(function(){ ld.classList.remove('cover','tsOut'); ld.hidden=true; strip(); },260);
+  };
+  if(wait>0) SPTIMERS.push(setTimeout(done,wait)); else done();
 }
 function unlock(){
   var pw=$('#pw').value; if(pw&&pw.normalize) pw=pw.normalize('NFC'); if(!pw||!PENDING) return;
@@ -1426,10 +1614,22 @@ function renderFocus(){
   var p=P[CUR], c=cat(CUR), g=genOf(CUR);
   // panorama-titel: står stille som på en Zune; vejen tilbage er knappen ‹ øverst
   $('#panoNm').textContent=TITLE;
+  /* Panoramatitlen glider ind FRA VENSTRE, modsat sektionerne (`inR`) og sammen med kaeden.
+     Reglen `.pano .nm.slideL` har ligget ubrugt i arket siden titlen blev frosset i 2.4.2.
+     Den laegger sig foer slagene, saa rammen staar, foer indholdet ankommer i den.
+     `#pano` er SOESKENDE til `#hero`, ikke forfader, saa flyverens maal roeres ikke. */
+  (function(){ var nm=$('#panoNm'); nm.classList.remove('slideL'); void nm.offsetWidth;
+    if(DIR==='fwd'&&!REDUCED.matches) nm.classList.add('slideL'); })();
   var prev=STACK[STACK.length-1]||(CUR!==POV?POV:null);
   $('#backBtn').hidden=!prev||CUR===POV; if(prev){ $('#backName').textContent='tilbage'; $('#backBtn').setAttribute('aria-label','Tilbage til '+P[prev].n); }
   // hero
-  var meta=[]; if(years(p)) meta.push(years(p)); if(p.job) meta.push(p.job);
+  /* Erhvervet er UDE af heltebilledet (26. nov, Bos fund): lange levnedsloeb som
+     "Landmand paa Bjoernbak, slagter i Kvissel, siden traeskohandler..." ombrydes over
+     to-tre linjer og skubber forste raekke kort under folden. Det staar i forvejen i
+     detaljer-ruden som raekken 'erhverv', saa her tabes ingen oplysning.
+     "Ogsaa kaldt" (p.aka) bliver staaende ved siden af billedet - det er identitet,
+     ikke levnedsloeb, og det er kort. */
+  var meta=[]; if(years(p)) meta.push(years(p));
   $('#hero').innerHTML=photoBox(p,'ph')+'<div class="txt"><span class="kin k-'+c+'">'+esc(longKin(CUR))+'</span><h1>'+esc(p.n)+'</h1>'+
     /* Slægtskabet hører sammen: det almindelige ord står over navnet, slægtsleddet lige under det.
        Før stod linjen nederst, efter levnedsløbet, og så hang de to halvdele ikke sammen */
@@ -1437,6 +1637,7 @@ function renderFocus(){
     (p.aka?'<span class="meta">'+mark(p.aka)+'</span>':'')+(meta.length?'<span class="meta">'+esc(meta.join(' · '))+'</span>':'')+
     (CUR===POV? '<button class="chipbtn heroact" type="button" id="changeBtn">skift person</button>' : '<button class="chipbtn heroact" type="button" id="rebaseBtn">se træet fra '+esc(first(p))+'</button>')+'</div>';
   if(DIR==='fwd'||DIR==='back') replay($('#hero'), FLY&&!REDUCED.matches? 'm-fly' : (DIR==='back'?'m-back':'m-fwd'));
+  if(FLY&&FLY.pick&&!REDUCED.matches) $('#hero').classList.add('pickin');
   // vejen
   var st=steps(CUR), chain=[POV].concat(st? st.map(function(s){return s.to}) : []);
   var ph='<span class="lbl">slægtskab</span>';
@@ -1451,9 +1652,9 @@ function renderFocus(){
     pe.addEventListener('touchstart',stop,{passive:true}); pe.addEventListener('wheel',stop,{passive:true});
     var clean=function(){ pe.removeEventListener('touchstart',stop); pe.removeEventListener('wheel',stop); };
     pe.scrollLeft=0;
-    var t0=null, dur=Math.min(900,320+over*0.55);
+    var t0=null, dur=Math.min(900,320+over*0.55), lead=190; /* slag 1 */
     var step=function(ts){ if(pe.__run!==run){ clean(); return; }
-      if(t0===null) t0=ts; var k=Math.min(1,(ts-t0)/dur);
+      if(t0===null) t0=ts; var k=Math.min(1,Math.max(0,(ts-t0-lead)/dur));
       pe.scrollLeft=over*(1-Math.pow(1-k,3));
       if(k<1) requestAnimationFrame(step); else clean(); };
     requestAnimationFrame(step);
@@ -1461,13 +1662,24 @@ function renderFocus(){
   else if(DIR==='fwd'){ var kk=0, x0=pe.scrollLeft, x1=x0+pe.clientWidth;
     Array.prototype.forEach.call(pe.children,function(el){ if(el.classList.contains('lbl')) return;
       var l=el.offsetLeft-pe.offsetLeft; if(l+el.offsetWidth<=x0||l>=x1) return;
-      el.classList.add('cascade'); el.style.animationDelay=(Math.ceil(kk/2)*120)+'ms'; kk++; }); }
+      el.classList.add('cascade'); el.style.animationDelay=(190+Math.ceil(kk/2)*120)+'ms'; kk++; }); }
   // pivots
   Array.prototype.forEach.call(document.querySelectorAll('#pivots button'),function(b){ b.setAttribute('aria-selected',b.dataset.p===PIVOT?'true':'false'); });
   stripTo($('#pivots'),document.querySelector('#pivots [aria-selected="true"]'),false);
   $('#pivots').hidden=PFOCUS;
   $('#view-all').setAttribute('aria-pressed',PFOCUS?'false':'true'); $('#view-par').setAttribute('aria-pressed',PFOCUS?'true':'false');
-  $('#pane').innerHTML=pane(p); $('#pane').classList.toggle('still',DIR==='none'); stagger(); if(DIR!=='none') replay($('#pane'), DIR==='back'||DIR==='right'?'m-back':'m-fwd');
+  /* Slag 2. Baade visningsknapperne og fanerne, ellers er seg'en det eneste stillestaaende
+     element paa en skaerm i bevaegelse, og oejet finder den. */
+  (function(){ var vs=$('#viewSeg'), pvs=$('#pivots');
+    ['m-fwd','b-2'].forEach(function(c){ vs.classList.remove(c); pvs.classList.remove(c); });
+    if(DIR!=='fwd'||REDUCED.matches) return;
+    replay(vs,'m-fwd'); vs.classList.add('b-2');
+    if(!pvs.hidden){ replay(pvs,'m-fwd'); pvs.classList.add('b-2'); } })();
+  $('#pane').innerHTML=pane(p); $('#pane').classList.toggle('still',DIR==='none'); $('#pane').classList.remove('b-3'); stagger();
+  if(DIR!=='none') replay($('#pane'), DIR==='back'||DIR==='right'?'m-back':'m-fwd');
+  /* Slag 3. Ruden glider som blok, saa .grp-overskrifterne foelger med, mens fliserne
+     kaskaderer inde i den - noejagtig som i dag, bare forskudt. */
+  if(DIR==='fwd'&&!REDUCED.matches) $('#pane').classList.add('b-3');
   renderRail(g);
   if(!PFOCUS) personHint();
   if(FLY&&!REDUCED.matches) requestAnimationFrame(flyName); else FLY=null;
@@ -1535,7 +1747,7 @@ function renderRail(g){
   m.hidden=false; m.textContent=(g>0?'+':'')+g; m.style.background='var(--c-'+cat(CUR)+')';
   m.style.top=(t.offsetTop-10)+'px';
 }
-var APP_VERSION='2.20';
+var APP_VERSION='2.21';
 var ADMIN='Bo Hejselbæk';
 var CHANGELOG=[
   {v:'2.20',d:'2026-11-23',t:'2026-11-23T15:08:32Z',items:['Tomme pladser sagde ‘Ikke i træet endnu’ siden begyndelsen. Nu svarer de, når du trykker på et lille +, så du kan sende detaljer ind om far, mor eller søskende. Træets vogter godkender alt, ellers opstår der kaos. Pauseskærmen viser flere facts. Over and out']},
@@ -1586,7 +1798,7 @@ var REDUCED=matchMedia('(prefers-reduced-motion: reduce)');
 function stripTo(strip,b,center){ if(!strip||!b) return; var l=b.offsetLeft-strip.offsetLeft, max=strip.scrollWidth-strip.clientWidth;
   var x=center? l-(strip.clientWidth-b.offsetWidth)/2 : (l<strip.scrollLeft? l : (l+b.offsetWidth>strip.scrollLeft+strip.clientWidth? l+b.offsetWidth-strip.clientWidth : strip.scrollLeft));
   x=Math.max(0,Math.min(max,x)); try{ strip.scrollTo({left:x,behavior:REDUCED.matches?'auto':'smooth'}); }catch(e){ strip.scrollLeft=x; } }
-function replay(el,cls){ ['anim','m-fwd','m-back','m-fly'].forEach(function(c){ el.classList.remove(c); }); void el.offsetWidth; el.classList.add(cls||'m-fwd'); }
+function replay(el,cls){ ['anim','m-fwd','m-back','m-fly','b-2','b-3','pickin'].forEach(function(c){ el.classList.remove(c); }); void el.offsetWidth; el.classList.add(cls||'m-fwd'); }
 function stagger(){ Array.prototype.forEach.call(document.querySelectorAll('#pane .tile'),function(t,i){ t.style.setProperty('--i',Math.min(i,10)); }); }
 // Navnet "flyver" fra kortet, man trykkede på, op til overskriften (Metro-continuum)
 function flyName(){
@@ -1621,7 +1833,14 @@ window.addEventListener('popstate',function(){ if(PVCLOSING){ PVCLOSING=false; r
 
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-id]');
-  if(t){ var id=t.dataset.id; if(!$('#pick').hidden){ DIR='fwd'; choosePov(id); return; }
+  if(t){ var id=t.dataset.id;
+    if(!$('#pick').hidden){ DIR='fwd';
+      /* Vaelgeren har aldrig floejet: grenen returnerede foer FLY blev regnet ud.
+         Samme continuum som paa kortene - flyName() goer resten. */
+      var rn=t.querySelector('.rn');
+      if(rn&&!REDUCED.matches){ var rr=rn.getBoundingClientRect();
+        FLY={x:rr.left,y:rr.top,fs:parseFloat(getComputedStyle(rn).fontSize),pick:true}; }
+      choosePov(id); return; }
     var src=t.querySelector('.ln')||t; var r=src.getBoundingClientRect();
     FLY= (t.classList.contains('tile')&&id!==CUR)? {x:r.left,y:r.top,fs:parseFloat(getComputedStyle(src).fontSize)} : null;
     go(id); return; }
@@ -2319,7 +2538,23 @@ var BEFORE=null;
 $('#keepBtn').addEventListener('click',function(){ CUR=BEFORE&&P[BEFORE]?BEFORE:POV; render(); window.scrollTo({top:0}); qReturn(); });
 /* Vælgeren var den eneste store flade, der poppede hårdt ind, mens man forlod den
    med bevægelse. Samme idiom som de to ark, intet nyt. */
-function openPicker(){ QBACK=false; BEFORE=CUR; CUR='__pick'; $('#q').value=''; closeJump(); render(); window.scrollTo({top:0}); replay($('#pick').firstElementChild,'m-fwd'); }
+function openPicker(){ QBACK=false; BEFORE=CUR; CUR='__pick'; $('#q').value=''; closeJump(); render(); window.scrollTo({top:0}); pickBeats(); }
+/* Vaelgeren ankommer i to slag, som personkortet: titlen glider ind FRA VENSTRE (samme
+   `slideL` som panoramaet paa kortet), og alt det oevrige foelger et slag efter. Foer gled
+   hele spalten ind som ÉN blok fra hoejre. Gaelder HVER gang man vender tilbage hertil. */
+function pickBeats(){
+  if(TSARRIVE) return;          /* ved oplaasning baerer turnstilen vaelgeren ind som eet legeme */
+  var col=$('#pick').firstElementChild; if(!col) return;
+  var nm=col.querySelector('.pano .nm');
+  Array.prototype.forEach.call(col.children,function(el){ el.classList.remove('m-fwd','b-1'); });
+  if(nm) nm.classList.remove('slideL');
+  if(REDUCED.matches) return;
+  void col.offsetWidth;
+  if(nm) nm.classList.add('slideL');
+  Array.prototype.forEach.call(col.children,function(el){
+    if(el.classList.contains('pano')) return;
+    el.classList.add('m-fwd','b-1'); });
+}
 $('#hero').addEventListener('click',function(e){
   if(e.target.closest('.pvbtn')){ e.stopPropagation(); openPhoto(CUR); }
   else if(e.target.closest('#changeBtn')){ e.stopPropagation(); openPicker(); }
@@ -2597,6 +2832,8 @@ function closePhoto(fromPop){
   armIdle();
 }
 var PAUSE=null, PTIMER=null, WAKE=null, IDLE=store('slaegt.idle')==='1', IDLET=null;
+/* Pauseskærmens baggrund: 'tiles' (mosaik) eller 'names' (navnevæggen). */
+var PBG=store('slaegt.pausebg')||'names', MCELL=58, MSWAP=null, MRT=null, MPOOL={ph:[],dr:[]};
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 /* ---- Fakta på pauseskærmen ---- */
 var FACTS=null, FACTP=null, FACTQ=[], FSTAT=null;
@@ -2929,6 +3166,114 @@ function showFact(el,f){
   return factFill(f.text,S).split(/\s+/).length;
 }
 
+/* Puljen: ét opslag pr. person. pic()-reglen, men delt i to, fordi fotografierne
+   skal tage de STORE felter og blive brændpunkter, mens tegningerne er tekstur. */
+function mosaicPools(){
+  var ph=[], dr=[];
+  Object.keys(P).forEach(function(id){ var p=P[id], f=Array.isArray(p.photo)?p.photo[0]:p.photo;
+    if(f) ph.push(f); else if(p.av&&AVATARS[p.av]) dr.push(AVATARS[p.av]); });
+  return {ph:shuffle(ph), dr:shuffle(dr)};
+}
+function mPick(big){
+  var a=big? MPOOL.ph : MPOOL.dr, b=big? MPOOL.dr : MPOOL.ph;
+  var src=a.length? a : b; return src.length? src[Math.floor(Math.random()*src.length)] : null;
+}
+function buildMosaic(el){
+  var wrap=el&&el.querySelector('.mosaic'); if(!wrap) return;
+  MPOOL=mosaicPools(); if(!MPOOL.ph.length&&!MPOOL.dr.length) return;
+  var W=el.clientWidth, H=el.clientHeight;
+  if(!W||!H) return;
+  var cols=Math.max(4,Math.floor(W/MCELL)), cell=W/cols, rows=Math.ceil(H/cell);
+  /* Heltebilledet og væggen skalerer IKKE ens: helten er min(62vw,62vh), så på en
+     telefon binder bredden (242 px) og på en bred skærm højden (425 px) - mens
+     cellen bliver ~58-65 px overalt. Derfor var en 3x3-flise 81 % af helten på en
+     telefon mod 42 % på desktop, og de to smeltede sammen. Loftet er ÉN regel:
+     ingen flise må være bredere end 55 % af heltebilledet. Desktop rører det ikke. */
+  var hero=el.querySelector('.fphoto'), hw=hero? hero.getBoundingClientRect().width : W;
+  var maxSpan=Math.max(1, Math.min(3, Math.floor(hw*0.55/cell)));
+  var used=[],r,c,y,x;
+  for(r=0;r<rows;r++){ used.push([]); for(c=0;c<cols;c++) used[r].push(false); }
+  function free(r,c,s){ if(r+s>rows||c+s>cols) return false;
+    for(y=r;y<r+s;y++) for(x=c;x<c+s;x++) if(used[y][x]) return false; return true; }
+  var html='';
+  for(r=0;r<rows;r++) for(c=0;c<cols;c++){
+    if(used[r][c]) continue;
+    var s=1, roll=Math.random();
+    if(maxSpan>=3&&roll>.92&&free(r,c,3)) s=3; else if(maxSpan>=2&&roll>.70&&free(r,c,2)) s=2;
+    for(y=r;y<r+s;y++) for(x=c;x<c+s;x++) used[y][x]=true;
+    var src=mPick(s>1); if(!src) continue;
+    /* Kanterne SKAL snappes til hele pixels. cell er næsten altid et brudtal
+       (1134/19 = 59,68), og runder venstrekant og bredde hver for sig, mødes to
+       naboer ikke - så den mørke baggrund lyser igennem som sorte streger.
+       Målt: 149 sådanne huller ved 1134 px. Regn kanterne, ikke bredderne. */
+    var x0=Math.round(c*cell), y0=Math.round(r*cell);
+    var cw=Math.round((c+s)*cell)-x0, ch=Math.round((r+s)*cell)-y0;
+    /* Varieret beskæring pr. flise: tegningerne deler én komposition, så uden den
+       lander de hvide skjortekraver i samme højde hele rækken igennem. */
+    /* Pølen nede i venstre hjørne sulter fliserne næsten til sort, så et skift DÉR
+       kan ikke ses. Markér dem ved bygningen, så udskiftningen kan springe dem over.
+       Afstanden regnes i pølens egen ellipse: radial-gradient(125% 95% at 6% 104%). */
+    var ccx=x0+cw/2, ccy=y0+ch/2;
+    var ddx=(ccx/W-0.06)/1.25, ddy=(ccy/H-1.04)/0.95;
+    var dim=Math.sqrt(ddx*ddx+ddy*ddy)<0.45;
+    html+='<div class="mt" data-s="'+s+'"'+(s>1?' data-big="1"':'')+(dim?' data-dim="1"':'')
+      +' data-cx="'+Math.round(ccx)+'" data-cy="'+Math.round(ccy)+'" style="left:'+x0+'px;top:'+y0
+      +'px;width:'+cw+'px;height:'+ch+'px;opacity:'+(0.30+Math.random()*0.25).toFixed(3)
+      +';--z:'+(1.10+Math.random()*0.38).toFixed(3)
+      +';--tx:'+(Math.random()*18-9).toFixed(1)+'%;--ty:'+(Math.random()*22-11).toFixed(1)+'%">'
+      +'<img alt="" src="'+src+'"></div>';
+  }
+  wrap.innerHTML=html;
+}
+/* Zunes egen bevægelse: ÉT felt ad gangen skiftes ud, krydstonet. Væggen behøver
+   ikke vise alle på én gang - den skal bare lade alle komme forbi. */
+function mosaicSwap(el){
+  clearInterval(MSWAP);
+  if(REDUCED.matches) return;
+  /* Taktens TÆTHED skal være den samme på alle skærme, ikke selve tallet. Ét skift
+     hvert 2,5 s er livligt på en telefons ~45 fliser og halvsovende på en desktops
+     ~180: samme hjerteslag fordelt over fire gange så mange felter. Derfor skaleres
+     intervallet med antallet, så enhver flise skiftes ca. hvert andet minut uanset
+     bredde. Grundtallet gik 2500 -> 1500 den 29. nov, fordi væggen stadig virkede langsom.
+     NB: gulvet paa 600 ms binder allerede ved 1500 paa en bred skaerm. */
+  var n=el.querySelectorAll('.mosaic .mt').length||45;
+  var rate=Math.max(600, Math.round(1500*45/n));
+  MSWAP=setInterval(function(){
+    if(!PAUSE||!el.isConnected) return;
+    var ts=el.querySelectorAll('.mosaic .mt'); if(!ts.length) return;
+    /* Over halvdelen af væggen ligger, hvor et skift ikke kan ses: bag heltebilledet
+       eller nede i pølen. Målt ved 1134 px: 40 af 151 bag billedet, ~47 i pølen, kun
+       64 synlige. Vælg derfor kun blandt de synlige - samme takt, intet spildt. */
+    var ph=el.querySelector('.fphoto');
+    var pr=(ph&&ph.classList.contains('on')&&ph.firstChild)? ph.getBoundingClientRect() : null;
+    var open=[], i, q, cx, cy;
+    for(i=0;i<ts.length;i++){ q=ts[i];
+      if(q.getAttribute('data-dim')) continue;
+      if(pr){ cx=+q.getAttribute('data-cx'); cy=+q.getAttribute('data-cy');
+        if(cx>pr.left&&cx<pr.right&&cy>pr.top&&cy<pr.bottom) continue; }
+      open.push(q); }
+    if(!open.length) open=Array.prototype.slice.call(ts);
+    /* Vægt valget efter flisens SPÆND. En stor flise er den, øjet hviler på, så to
+       minutters stilstand dér læses som "hængt fast", mens en 60 px flise ikke gør.
+       Et 2x2-felt vælges derfor dobbelt så ofte som et 1x1, et 3x3 tre gange.
+       Antallet af skift er uændret - vægtningen flytter dem bare derhen, hvor de ses. */
+    var tot=0, w;
+    for(i=0;i<open.length;i++) tot+=(+open[i].getAttribute('data-s')||1);
+    var r=Math.random()*tot, acc=0, t=open[open.length-1];
+    for(i=0;i<open.length;i++){ acc+=(+open[i].getAttribute('data-s')||1);
+      if(r<=acc){ t=open[i]; break; } }
+    if(t.getAttribute('data-busy')) return;
+    var old=t.querySelector('img'); if(!old) return;
+    var src=mPick(!!t.getAttribute('data-big')); if(!src||src===old.getAttribute('src')) return;
+    t.setAttribute('data-busy','1');
+    var nu=document.createElement('img'); nu.alt=''; nu.className='out'; nu.src=src;
+    t.appendChild(nu);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      nu.classList.remove('out'); old.classList.add('out');
+      setTimeout(function(){ if(old.parentNode) old.remove(); t.removeAttribute('data-busy'); },760);
+    }); });
+  },rate);
+}
 function startPause(){
   if(PAUSE||!VER||!Object.keys(P).length) return;
   closeSettings(); $('#news').hidden=true;
@@ -2941,8 +3286,19 @@ function startPause(){
     var dur=Math.round(160+sz*22+Math.random()*60);
     rows+='<div class="prow '+(i%2?'b':'a')+'" style="font-size:'+sz+'vmax;opacity:'+ops[i]+';animation-duration:'+dur+'s">'+line+line+'</div>';
   });
-  el.innerHTML='<div class="stage" aria-hidden="true">'+rows+'</div><div class="fphoto" aria-hidden="true"></div><div class="feat" aria-live="polite"></div><div class="hint">tryk for at stoppe</div>';
+  var tiles = PBG!=='names';
+  if(tiles) el.classList.add('tiles');
+  el.innerHTML=(tiles
+      ? '<div class="mosaic" aria-hidden="true"></div><div class="mdark" aria-hidden="true"></div>'
+      : '<div class="stage" aria-hidden="true">'+rows+'</div>')
+    +'<div class="fphoto" aria-hidden="true"></div><div class="feat" aria-live="polite"></div><div class="hint">tryk for at stoppe</div>';
   document.body.appendChild(el); PAUSE=el;
+  if(tiles){
+    buildMosaic(el); mosaicSwap(el);
+    /* En tablet, der vendes, skal ikke stå med en væg bygget til den gamle bredde. */
+    MRT=function(){ clearTimeout(MRT.t); MRT.t=setTimeout(function(){ if(PAUSE!==el) return; buildMosaic(el); mosaicSwap(el); },250); };
+    window.addEventListener('resize', MRT);
+  }
   var order=shuffle(ids.filter(function(id){ return P[id].photo; })).concat(shuffle(ids.filter(function(id){ return !P[id].photo; })));
   var k=0, turn=0;
   loadFacts();
@@ -2954,6 +3310,7 @@ function startPause(){
   function setDur(ms){ el.style.setProperty('--pdur',(ms/1000)+'s'); return ms; }
   function feature(){
     var old=el.querySelector('.fvis'); if(old) old.remove();
+    el.querySelector('.fphoto').classList.remove('on');
     el.querySelector('.feat').classList.remove('fact');
     if(turn++%5===4){ var ff=nextFact();
       if(ff){ try{ var w=showFact(el,ff);
@@ -2964,6 +3321,9 @@ function startPause(){
     if(years(p)) facts.push(years(p)); if(p.job) facts.push(p.job);
     else if(p.b&&/,/.test(p.b)) facts.push('født '+p.b.replace(/\s*\(per slægtsbog\)/,''));
     var ph=el.querySelector('.fphoto'); ph.innerHTML= p.photo? '<img alt="" src="'+p.photo+'">' : '';
+    /* Genstart bundens toning for hver skærm - elementet genbruges, så klassen
+       skal af og på med en reflow imellem, ellers spiller animationen kun én gang. */
+    if(p.photo){ void ph.offsetWidth; ph.classList.add('on'); }
     el.querySelector('.feat').innerHTML=(kin?'<span class="fkin">'+esc(kin)+'</span>':'')+'<span class="fname">'+esc(p.n)+'</span>'+(facts.length?'<span class="ffact">'+esc(facts.join(' · '))+'</span>':'');
     opticalAll(el);
     return PDUR_BASE;
@@ -2975,7 +3335,9 @@ function startPause(){
   try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){ WAKE=w; },function(){}); }catch(e){}
 }
 function stopPause(){
-  if(!PAUSE) return; clearTimeout(PTIMER); var el=PAUSE; PAUSE=null;
+  if(!PAUSE) return; clearTimeout(PTIMER); clearInterval(MSWAP); MSWAP=null;
+  if(MRT){ window.removeEventListener('resize', MRT); clearTimeout(MRT.t); MRT=null; }
+  var el=PAUSE; PAUSE=null;
   el.style.transition='opacity .35s'; el.style.opacity='0'; setTimeout(function(){ el.remove(); },380);
   try{ if(WAKE) WAKE.release(); }catch(e){} WAKE=null; armIdle();
 }
@@ -2985,6 +3347,8 @@ function armIdle(){ clearTimeout(IDLET); if(IDLE&&!PAUSE) IDLET=setTimeout(funct
 ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ if(!PAUSE) armIdle(); },{passive:true}); });
 $('#pauseBtn').addEventListener('click',function(e){ e.stopPropagation(); setTimeout(startPause,60); });
 $('#idleSwitch').setAttribute('aria-checked',IDLE?'true':'false');
+$('#pbgSwitch').setAttribute('aria-checked',PBG==='tiles'?'true':'false');
+$('#pbgSwitch').addEventListener('click',function(){ PBG=(PBG==='tiles')?'names':'tiles'; store('slaegt.pausebg',PBG); this.setAttribute('aria-checked',PBG==='tiles'?'true':'false'); });
 $('#idleSwitch').addEventListener('click',function(){ IDLE=!IDLE; store('slaegt.idle',IDLE?'1':'0'); this.setAttribute('aria-checked',IDLE?'true':'false'); armIdle(); });
 armIdle();
 /* ---------- Installér appen: Android-prompt, iPhone-vejledning, aldrig når den er installeret ---------- */
