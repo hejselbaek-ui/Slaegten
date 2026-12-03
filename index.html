@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RD4ipGdcfvJZK4pfor66FgGglzCcpKicTj/tYB1ICYU=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9HixafpYDAtGWc33HWQ3TiBrwQa36dS07ug04iKgfOw=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
@@ -1406,7 +1406,7 @@ function downWord(arr){
   if(n===2) return 'barnebarn';
   return 'tip'.repeat(n-3)+'oldebarn';
 }
-function fullSib(a,b){ var A=P[a],B=P[b]; return A.f&&A.m&&A.f===B.f&&A.m===B.m; }
+function fullSib(a,b){ var A=P[a],B=P[b]; return !((A.f&&B.f&&A.f!==B.f)||(A.m&&B.m&&A.m!==B.m)); }
 function term(st){
   LASTGC=null;
   if(!st) return null; if(!st.length) return '';
@@ -3447,7 +3447,7 @@ function nLines(t){ var cpl=21, lines=0, cur=0;
     var L=w.length+(cur?1:0); if(cur&&cur+L>cpl){ lines++; cur=w.length; } else cur+=L; });
   return lines+(cur?1:0); }
 function relH(path){ var c=kinChain(path); return (nLines(kinWord(path))-1)*15 + (c?nLines(c)*15+2:0); }
-function sibLabel(c,s){ var full=P[c].f&&P[c].m&&P[s].f===P[c].f&&P[s].m===P[c].m;
+function sibLabel(c,s){ var full=!((P[c].f&&P[s].f&&P[c].f!==P[s].f)||(P[c].m&&P[s].m&&P[c].m!==P[s].m));
   var base=P[s].s==='F'?'søster':(P[s].s==='M'?'bror':'søskende'); return full?base:'halv'+base; }
 /* appens data: ægtefæller ligger på p.sp som {id,txt}, i kronologisk rækkefølge */
 function spouses(id){ return (P[id]&&P[id].sp)?P[id].sp.slice():[]; }
