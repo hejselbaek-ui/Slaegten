@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9HixafpYDAtGWc33HWQ3TiBrwQa36dS07ug04iKgfOw=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MOkqp3RcgK/OtIN79WkUZFCg0lNjv45CGS6OB+Vjx+8=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
@@ -481,6 +481,18 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
    er dét, tallene herunder tegner — ikke et pyntesving. Bliver den nogensinde for flad:
    forlæng korden, uddyb ikke buen. Buer venstre om med prikkerne på højre kant som alle
    andre mærker, og etiketterne hænger til venstre, tæt på prikken. */
+/* To billedsprog MERE paa coords, ikke to nye vis-typer: samme prik, samme
+   stednavn, med et omrids bagved. Maalene er laast paa proevefladerne. */
+.pause .fplot{position:relative;display:inline-block}
+.pause .fplot svg{display:block;overflow:visible;width:min(42vw,230px);height:auto}
+.pause .fplot .pin{position:absolute;left:0;top:-30px}
+.pause .fpln{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+.pause .fp8{stroke:#a0522d;fill:#a0522d;fill-opacity:.10}
+.pause .fp9{stroke:#4a443c;fill:#ede6dc;fill-opacity:.02}
+.pause .fpr{fill:none;stroke:#4a443c;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.pause .fpd{fill:#ede6dc}
+.pause .fps{font-family:var(--f-ui);font-weight:300;font-size:8px;fill:#7d7264;letter-spacing:.05em;text-transform:lowercase}
+.pause .fgl svg{display:block}
 .pause .farc{position:relative;width:70px;height:310px}
 .pause .farc svg{display:block}
 .pause .farc em{position:absolute;right:26px;font-style:normal;font-size:.78rem;letter-spacing:.14em;color:#e0916a;font-weight:600;white-space:nowrap;text-transform:uppercase}
@@ -556,9 +568,23 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   z-index:2;pointer-events:none;overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){.pv{animation:none}.pv .pvtrack{transition:none}.pv .pvcell img{transition:none}
   .pv .pvstage,.pv[data-edge="one"] .pvcell img{animation:none}}
-.hugeline{display:block;font-weight:300;font-size:2.6rem;line-height:1;letter-spacing:-.02em;color:var(--t-far);margin:2px 0 -2px}
 /* ---- Din egen anetavle: kun i det usynlige lag, derfor a- foran alt ---- */
 .ana{width:max-content}
+/* Familietavlen: hele slaegten paa ét ark. Egne klassenavne med ft-, fordi
+   .row, .nm, .av og .yr alle er taget andre steder i appen. */
+.ft-sheet{position:relative;background:var(--a-paper);color:var(--a-ink);width:max-content}
+.ft-blk{position:absolute;box-sizing:border-box;width:180px;background:var(--a-paper);border:1px solid var(--a-line);padding:6px 8px 7px}
+.ft-bh{margin:0 0 3px;color:var(--a-ghost);text-transform:uppercase;font:600 13px/1.25 var(--f-ui);letter-spacing:.07em;color:var(--a-muted)}
+.ft-row{display:flex;align-items:flex-start;gap:5px;margin:1px 0;font-size:13px;line-height:1.3}
+.ft-av{width:16px;height:16px;border-radius:50%;overflow:hidden;flex:none;margin-top:1px;border:1px solid var(--a-line);background:var(--a-paper)}
+.ft-av img{width:100%;height:100%;display:block}
+.ft-nm{font-weight:400}
+.ft-yr,.ft-wd{color:var(--a-muted)}
+.ft-blk.ft-sideB{background:#e9efe0}
+.ft-blk.ft-sideM{border-left:4px solid #5a6b3a}
+.ft-hdr{position:absolute;box-sizing:border-box}
+.ft-band{position:absolute;color:var(--a-ghost);font:600 11px/1 var(--f-ui);letter-spacing:.13em;text-align:right}
+.ft-rule{position:absolute;border-top:1px dashed var(--a-line);left:0}
 .ana .a-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
 .ana .a-titles{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ana .a-h1{font-weight:300;font-size:40px;line-height:1.05;margin:0;letter-spacing:-.02em;color:var(--a-ink)}
@@ -876,7 +902,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <section id="lock" hidden>
     <form id="pwForm" style="display:flex;flex-direction:column;gap:14px" autocomplete="off">
       <div class="pano" aria-hidden="true"><span class="cap">kun for familien</span><span class="nm">adgangskode</span></div>
-      <p class="intro">Træet indeholder oplysninger om levende familiemedlemmer, så det er låst. Skriv familiens adgangskode. Telefonen husker den bagefter.</p>
+      <p class="intro">Træet indeholder oplysninger om levende familiemedlemmer, så det er låst. Skriv familiens adgangskode. Din PC eller telefon husker den bagefter.</p>
       <p class="status" id="lockNews" style="color:var(--t-far)"><b style="font-weight:600">24. oktober 2026:</b> Ny adgangskode implementeret</p>
       <p class="status" id="lockVer"></p>
       <p class="status keeper small" id="lockAdmin"></p>
@@ -892,7 +918,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
       <div class="pano" aria-hidden="true"><span class="cap" id="families">familien</span><span class="nm">hvem er du?</span></div>
       <div class="pksq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p class="status pnow" id="pickNow" hidden></p>
-      <p class="intro" id="pickIntro">Vælg, hvem du vil gå på opdagelse i slægten som. Slægtskaber, farver og generationer regnes ud fra dit valg. Det samme gør pauseskærmen.</p>
+      <p class="intro" id="pickIntro">Vælg, hvem du vil gå på opdagelse i slægten som. Tryk på et bogstav for at springe i listen eller brug søgefeltet. Slægtskab, pauseskærm og andet baseres på dit valg.</p>
       <!-- De tre pinnede står OVER søgefeltet, ikke over bogstavlisten: så rører
            en søgning dem aldrig, og de bliver ikke et fjerde led i alfabetet.
            Samme rækkeform som resten af listen — én skinne hele vejen ned. -->
@@ -1024,22 +1050,20 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
            foraeldrelinjen opad". Panelteksten er prosa og slutter MED punktum,
            modsat versionsnoterne. En enkelt lys indledning oeverst, resten
            daempet .pfnote - appens konvention, tjekket i "om"-panelet. -->
-      <p class="pfnote" style="color:var(--fg)">Her kan du downloade din egen anetavle, der følger forældrenes vej bagud, eller hele familien på én plakat. Begge som PDF.</p>
+      <p class="pfnote" style="color:var(--fg)">Her kan du downloade din egen anetavle, der følger forældrenes vej bagud, eller hele familien som familietavle. Begge som PDF.</p>
       <div class="grp" style="margin-top:4px">
         <h2>din egen anetavle</h2>
-        <p class="pfnote">Anetavlen følger dine forældres vej bagud, deres forældre og så videre, så langt træet rækker. Forældrenes søskende, ægtefæller og børn er med i hvert led, hver med sit foto, hvor der findes et, ellers tegningen fra appen. Dine søskende står ved siden af dig, dine børn nedenunder. Alle andre sidegrene er væk — derfor fylder den langt mindre end familieplakaten.</p>
+        <p class="pfnote">Anetavlen følger dine forældres vej bagud, deres forældre og så videre, så langt træet rækker. Forældrenes søskende, ægtefæller og børn er med i hvert led, hver med sit foto, hvor der findes et, ellers tegningen fra appen. Dine søskende står ved siden af dig, dine børn nedenunder. Alle andre sidegrene er væk — derfor fylder den langt mindre end familietavlen.</p>
         <div class="form"><label>hvis anetavle?<select id="anaWho"></select></label></div>
         <p class="pfnote" id="anaNote"></p>
         <button class="primarybtn" type="button" id="anaGet">hent din anetavle</button>
         <p class="pfnote" id="anaMsg" role="status"></p>
       </div>
       <div class="grp" style="margin-top:26px">
-        <h2>hele familien</h2>
-        <p class="pfnote">Hele familien på én plakat. Den er den samme for alle, og den bliver opdateret, når træet gør. Hver person vises uden billeder, blot med initialer. Vælg anetavlen, hvis du vil ha billeder med.</p>
-        <span class="hugeline">it’s huuuuuge</span>
-        <p class="pfnote"><b id="pdfDims">2,8 meter bred og 60 cm høj</b>. Det er ikke en fejl, familien er bare stor. På telefonen kan du zoome helt ind på hvert navn. Til papir skal den printes som banner hos en printshop.</p>
-        <button class="primarybtn" type="button" id="pdfGet" disabled>gør klar …</button>
-        <p class="pfnote" id="pdfMsg" role="status"></p>
+        <h2>familietavlen</h2>
+        <p class="pfnote">Familietavlen samler hele slægten på ét ark. Hver familie har sin egen boks med forældrene som overskrift og børnene under, og boksene står efter fødeårti, så tiden læses oppefra og ned. Ingen fotografier — hver person har sin tegning, så tavlen ikke bliver forældet, hver gang der kommer et nyt billede.</p>
+        <button class="primarybtn" type="button" id="famGet">hent familietavlen</button>
+        <p class="pfnote" id="famMsg" role="status"></p>
       </div>
     </div>
     <div class="spane" data-pane="quiz" role="tabpanel" hidden>
@@ -1149,8 +1173,10 @@ function ingest(j){
   Object.keys(P).forEach(function(id){ var p=P[id]; p.id=id; p.kids=[]; p.sp=[]; p.photo=PHOTOS[id]||null; });
   Object.keys(P).forEach(function(id){ var p=P[id]; [p.f,p.m].forEach(function(q){ if(q&&P[q]) P[q].kids.push(id); }); });
   (j.unions||[]).forEach(function(u){ if(P[u.a]&&P[u.b]){ P[u.a].sp.push({id:u.b,txt:u.txt}); P[u.b].sp.push({id:u.a,txt:u.txt}); } });
+  UNIONS=(j.unions||[]).filter(function(u){ return P[u.a]&&P[u.b]; });
   Object.keys(P).forEach(function(id){ P[id].kids.sort(function(a,b){ return (yr(P[a].b)||'9999').localeCompare(yr(P[b].b)||'9999'); }); });
 }
+var UNIONS=[];
 var PHOTOS={}, PHVER=null, TRIES=0, KEY=null, KEYSALT=null, PENDING=null;
 /* Træet bestemmer, hvem der har et portræt (p.ph) og hvilken billedfil der hører til (p.phv).
    Derfor kan et billede, der er taget ud af træet, aldrig blive hængende i telefonens gemte kopi */
@@ -1542,8 +1568,8 @@ function render(){
    (`pin` i tree.enc.json) — ikke her. index.html er offentlig, og alt om
    levende mennesker bor bag adgangskoden; et barns fornavn er ingen undtagelse.
    Sidegevinst: kredsen kan ændres uden en udgivelse. */
-var ISINTRO='Jeg har sat jer tre øverst. Vælg, hvem du vil gå på opdagelse i slægten som. Slægtskaber, farver og generationer regnes ud fra dit valg. Det samme gør pauseskærmen.';
-var DEFINTRO='Vælg, hvem du vil gå på opdagelse i slægten som. Slægtskaber, farver og generationer regnes ud fra dit valg. Det samme gør pauseskærmen.';
+var ISINTRO='Jeg har sat jer tre øverst. Vælg, hvem du vil gå på opdagelse i slægten som. Tryk på et bogstav for at springe i listen eller brug søgefeltet. Slægtskab, pauseskærm og andet baseres på dit valg.';
+var DEFINTRO='Vælg, hvem du vil gå på opdagelse i slægten som. Tryk på et bogstav for at springe i listen eller brug søgefeltet. Slægtskab, pauseskærm og andet baseres på dit valg.';
 function renderPin(picking){
   var keys=(PIN&&PIN.keys)||[], on=!!(picking&&IS&&PIN);
   var ids=on? keys.filter(function(id){ return P[id]; }) : [];
@@ -1747,9 +1773,10 @@ function renderRail(g){
   m.hidden=false; m.textContent=(g>0?'+':'')+g; m.style.background='var(--c-'+cat(CUR)+')';
   m.style.top=(t.offsetTop-10)+'px';
 }
-var APP_VERSION='2.21';
+var APP_VERSION='2.22';
 var ADMIN='Bo Hejselbæk';
 var CHANGELOG=[
+  {v:'2.22',d:'2026-12-07',t:'2026-12-07T14:26:23Z',items:['Den store familieplakat som PDF er gået på pension. Tre en halv meter var i overkanten, selv for os. En familietavle er trådt ind i stedet: hele slægten på ét ark, hver familie i sin egen boks, ordnet efter hvornår folk kom til verden. Alle er stadig med. Nu fylder familien bare mindre. Andre opdateringer i appen; når du søger i den lange navneliste, kan du både indtaste et navn og springe gennem alfabetet ved hjælp af bogstavboksene. Pauseskærmen har fået lidt flere fakta at undre sig over']},
   {v:'2.21',d:'2026-12-01',t:'2026-12-01T11:51:00Z',items:['Flere af os glemmer hurtigt. Der er nu lavet bevægelse mellem siderne, når du klikker på et kort i slægten eller den alfabetiske liste. Det hjælper med at huske, hvor du kommer fra, og hvad du har klikket på. Notat om personens erhverv ved siden af billedet er fjernet. Det fyldte for meget og så vigtigt er det måske heller ikke. Kig i detaljer-afsnittet, hvis du vil vide mere om fætteren. I pauseskærmen kan du nu vælge at se slægten i baggrunden som fotomosaik i stedet for navne. Ser fedt ud, men kan godt blive for meget. Slå fotomosaik til og fra under indstillinger. Alt andet er det samme']},
   {v:'2.20',d:'2026-11-23',t:'2026-11-23T15:08:32Z',items:['Tomme pladser sagde ‘Ikke i træet endnu’ siden begyndelsen. Nu svarer de, når du trykker på et lille +, så du kan sende detaljer ind om far, mor eller søskende. Træets vogter godkender alt, ellers opstår der kaos. Pauseskærmen viser flere facts. Over and out']},
   {v:'2.19',d:'2026-11-23',t:'2026-11-23T13:11:08Z',items:['Der er travlt under seneste nyt med appopdateringer. Ikke alt er lige interessant. Derfor kan du nu vælge at se alle nyheder, kun nyheder fra træet eller kun fra appen. Når du klikker på fasters billede og ser det i fuld skærm, kunne det give et lille hop. Det er slut nu. På quiz-siden gør jeg opmærksom på, at dit resultat først vises, når Bo er nået igennem køen. Hvis du logger ud af appen, gemmer jeg ikke længere, hvem du havde valgt at se slægten fra. Andre indstillinger bevares. Et lille ⚭ er tilføjet alle bryllupsdatoer. Uden ⚭ var det jo bare datoer. Det var vist det vigtigste']},
@@ -1975,33 +2002,12 @@ function setSPane(k,dir){
   if(dir!=='none') replay(cur, SPORDER.indexOf(k)>=SPORDER.indexOf(prev)?'m-fwd':'m-back');
   stripTo($('#spivots'),document.querySelector('#spivots [aria-selected="true"]'),true);
   $('#settings').scrollTop=0;
-  if(k==='plakat'){ preparePdf(); anaRefresh(); }
+  if(k==='plakat'){ anaRefresh(); famRefresh(); }
   if(k==='quiz'){ qWho(); qLoadFeed(); }
 }
 /* ---------- Familieplakat som PDF (låst med familiens adgangskode) ---------- */
-var PDFFILE=null, PDFVER=null, PDFBUSY=false;
-function pdfUi(label,disabled,msg){ var b=$('#pdfGet'); b.textContent=label; b.disabled=!!disabled; if(msg!=null) $('#pdfMsg').textContent=msg; }
-function preparePdf(){
-  if(PDFBUSY||!KEY) return; if(PDFFILE&&PDFVER===VER){ pdfUi('hent familieplakaten',false); return; }
-  PDFBUSY=true; pdfUi('gør klar …',true,'');
-  fetch('plakat.enc.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(o){
-    if(KEYSALT!==o.salt) throw 0;
-    return crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},KEY,ub64(o.ct)).then(function(buf){
-      PDFFILE=new File([buf],'Familieplakat-Hejselbaek.pdf',{type:'application/pdf'}); PDFVER=VER;
-      var dm=(o.mm||'').match(/(\d+)\D+(\d+)/); if(dm) $('#pdfDims').textContent=(Math.round(dm[1]/10)/100).toString().replace('.',',')+' meter bred og '+Math.round(dm[2]/10)+' cm høj';
-      pdfUi('hent familieplakaten',false,'PDF, '+(Math.round(o.size/100000)/10).toString().replace('.',',')+' MB'+(o.mm?' · '+o.mm:'')+'.');
-    });
-  }).catch(function(){ pdfUi('prøv igen',false,'Plakaten kunne ikke hentes. Tjek forbindelsen.'); PDFFILE=null; })
-  .then(function(){ PDFBUSY=false; });
-}
-function pdfDownload(){ var u=URL.createObjectURL(PDFFILE), a=document.createElement('a'); a.href=u; a.download=PDFFILE.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },5000); }
-$('#pdfGet').addEventListener('click',function(){
-  if(!PDFFILE){ preparePdf(); return; }
-  var canFiles=false; try{ canFiles=!!(navigator.canShare&&navigator.canShare({files:[PDFFILE]})); }catch(e){}
-  // Delemenuen kun på Android, iPhone og iPad; på Windows, Mac og Linux hentes filen bare (Windows' delemenu sender den ellers til Outlook)
-  if((ANDROID||IOS)&&navigator.share&&canFiles) navigator.share({files:[PDFFILE],title:'Familieplakat'}).catch(function(e){ if(!e||e.name!=='AbortError') pdfDownload(); });
-  else pdfDownload();
-});
+/* Familieplakaten er pensioneret: familietavlen har taget dens plads, og
+   plakat.enc.json har ingen anden forbruger. */
 document.querySelectorAll('#spivots button').forEach(function(b){ b.addEventListener('click',function(){ setSPane(b.dataset.sp); }); });
 /* Stryg mellem indstillingernes faner. Siden følger fingeren, næste overskrift lyser op, når et slip vil skifte fane.
    Berøringer i de yderste 20 px ignoreres, så telefonens egen tilbage-bevægelse får lov at være i fred. */
@@ -2539,7 +2545,7 @@ var BEFORE=null;
 $('#keepBtn').addEventListener('click',function(){ CUR=BEFORE&&P[BEFORE]?BEFORE:POV; render(); window.scrollTo({top:0}); qReturn(); });
 /* Vælgeren var den eneste store flade, der poppede hårdt ind, mens man forlod den
    med bevægelse. Samme idiom som de to ark, intet nyt. */
-function openPicker(){ QBACK=false; BEFORE=CUR; CUR='__pick'; $('#q').value=''; closeJump(); render(); window.scrollTo({top:0}); pickBeats(); }
+function openPicker(){ QBACK=false; BEFORE=CUR; CUR='__pick'; $('#q').value=''; closeJump(); render(); pickFold(false); window.scrollTo({top:0}); pickBeats(); }
 /* Vaelgeren ankommer i to slag, som personkortet: titlen glider ind FRA VENSTRE (samme
    `slideL` som panoramaet paa kortet), og alt det oevrige foelger et slag efter. Foer gled
    hele spalten ind som ÉN blok fra hoejre. Gaelder HVER gang man vender tilbage hertil. */
@@ -2561,6 +2567,20 @@ $('#hero').addEventListener('click',function(e){
   else if(e.target.closest('#changeBtn')){ e.stopPropagation(); openPicker(); }
   else if(e.target.closest('#rebaseBtn')){ e.stopPropagation(); DIR='fwd'; choosePov(CUR); toast('Træet ses nu fra '+P[POV].n); }
 });
+/* Soegefeltet staar nederst i et hoejt hoved, saa tastaturet daekkede hele den
+   filtrerede liste: man kunne ikke se, at der blev filtreret. Under en soegning
+   foldes hovedet derfor sammen — panoramaet er selve gevinsten (~200 px ved 390).
+   #pickNow bliver staaende som den ene linje, der stadig betyder noget. */
+function pickFold(on){
+  var pk=$('#pick'); if(!pk||pk.hidden) return;
+  var pano=pk.querySelector('.pano'), sq=pk.querySelector('.pksq'), intro=$('#pickIntro');
+  [pano,sq,intro].forEach(function(el){ if(el) el.hidden=!!on; });
+  window.scrollTo({top:0});
+}
+function qFolded(){ return !!($('#q').value||'').length; }
+$('#q').addEventListener('focus',function(){ pickFold(true); });
+$('#q').addEventListener('blur',function(){ if(!qFolded()) pickFold(false); });
+$('#q').addEventListener('input',function(){ pickFold(document.activeElement===$('#q')||qFolded()); });
 $('#q').addEventListener('input',renderPick);
 /* Indsend billede: åbner forslag med "Billede af en person" valgt, og den, man ser træet fra, som afsender og person */
 /* Ét sted, der åbner forslag forudfyldt. 'Fra' sættes til udgangspunktet, som #sendPic
@@ -3104,10 +3124,13 @@ function factVis(v,S){
     return got? out+'</div>' : '';
   }
   if(t==='coords'){
-    var co='<div class="fco">'+esc(factFill(v.text,S))+'</div>';
+    var co=v.text?('<div class="fco">'+esc(factFill(v.text,S))+'</div>'):'';
     /* Navnet står både som overskrift og ved prikken. Bos grund: på en bred skærm står
        billedsproget i modsatte hjørne af sin egen sætning, og en navngivet prik gør det
        selvbærende dér, hvor det står — uden at spejle eller forstørre noget. */
+    if(v.plot) return '<div class="fpl"><div class="fplot">'+factVis({type:'plot'},S)+
+      (v.place?'<div class="pin"><b></b><span>'+esc(factFill(v.place,S))+'</span></div>':'')+'</div>'+co+'</div>';
+    if(v.map) return '<div class="fpl"><div class="fgl">'+factMap(v.map)+'</div>'+co+'</div>';
     if(!v.place) return co;
     return '<div class="fpl"><div class="pin"><b></b><span>'+esc(factFill(v.place,S))+'</span></div>'+co+'</div>';
   }
@@ -3118,8 +3141,30 @@ function factVis(v,S){
       '<circle cx="64" cy="9" r="4.5" fill="#ede6dc"/><circle cx="64" cy="301" r="4.5" fill="#ede6dc"/>'+
       '</svg></div>';
   }
+  /* Matriklen: Bos egen stregtegning, reduceret til TO former plus vejene.
+     Vejen er strukturel, ikke pynt — 8i blev i 1892 delt netop om den. */
+  if(t==='plot'){
+    return '<svg viewBox="0 0 190 210" aria-hidden="true">'+
+      '<polygon class="fpln fp8" points="78,6 120,60 108,146 66,196 22,112 42,50"/>'+
+      '<polygon class="fpln fp9" points="120,60 164,92 150,154 108,146"/>'+
+      '<path class="fpr" d="M 6,94 C 46,88 84,106 114,112 S 158,128 188,126"/>'+
+      '<path class="fpr" d="M 112,110 C 126,86 140,52 149,14"/>'+
+      '<text class="fps" x="68" y="132" text-anchor="middle">kjærsig</text>'+
+      '<text class="fps" x="143" y="101" text-anchor="middle">gammelager</text>'+
+      '<circle class="fpd" cx="62" cy="62" r="4.5"/></svg>';
+  }
   if(t==='letters') return '<div class="fle">'+esc(factFill(v.text,S))+'</div>';
   return '';
+}
+/* Groenland: Bos eget omrids (simplemaps, fem kommunepaths lagt sammen til én form).
+   Laast: grovt omrids 70x102, fire fliser a 9 px spredt, grenfarver, INGEN navne og
+   INGEN prik — den dotloese form er svaret paa, at Elis station er ukendt; uden prik
+   staar ingen af de fire forkert placeret. Skala 160 => svg 160x233, flise 20,6 px. */
+function factMap(k){
+  if(k!=='groenland') return '';
+  return '<svg width="160" height="233" viewBox="0 0 70 102" aria-hidden="true">'+
+    '<path d="M 1.0 40.1 L 1.8 41.6 L 4.3 44.0 L 4.2 45.0 L 3.0 45.7 L 2.8 46.4 L 3.5 47.3 L 4.7 47.9 L 4.8 49.5 L 5.9 50.7 L 8.0 51.4 L 11.6 50.2 L 13.1 50.1 L 15.1 51.3 L 16.8 52.9 L 17.4 55.2 L 18.3 55.9 L 18.8 57.3 L 18.8 59.0 L 19.7 60.0 L 19.8 61.0 L 20.4 62.1 L 20.3 63.2 L 20.9 64.1 L 20.3 65.6 L 20.5 66.5 L 20.0 68.6 L 20.6 69.4 L 22.5 69.1 L 23.3 69.5 L 23.4 71.0 L 21.8 71.5 L 21.6 72.2 L 25.0 74.3 L 25.4 75.0 L 24.9 78.1 L 22.6 79.5 L 22.0 82.8 L 22.5 83.9 L 22.3 85.5 L 23.9 88.6 L 24.0 90.5 L 27.2 97.1 L 28.3 98.6 L 30.4 98.9 L 32.0 100.5 L 33.6 100.3 L 34.4 99.2 L 35.1 94.5 L 36.8 91.9 L 36.8 89.1 L 37.9 87.4 L 41.7 86.1 L 43.2 85.0 L 45.1 81.4 L 46.5 80.2 L 48.4 79.9 L 52.6 78.2 L 57.0 74.1 L 57.8 72.5 L 57.4 68.3 L 54.6 65.8 L 53.7 62.6 L 54.0 61.9 L 54.8 61.5 L 56.9 62.6 L 58.8 61.7 L 59.2 59.3 L 60.6 57.9 L 60.3 57.2 L 59.3 56.8 L 58.8 56.1 L 59.0 55.3 L 60.2 54.5 L 59.9 50.4 L 58.1 49.5 L 57.7 48.6 L 58.0 47.7 L 59.0 46.9 L 60.9 47.4 L 61.5 46.8 L 61.4 45.4 L 60.5 44.3 L 60.5 43.0 L 58.2 40.7 L 58.7 37.3 L 59.7 36.6 L 60.7 34.5 L 60.2 33.0 L 60.4 31.5 L 59.5 30.5 L 59.5 29.5 L 60.3 28.3 L 61.9 28.6 L 63.5 28.2 L 64.1 27.1 L 64.2 25.8 L 65.9 24.4 L 66.2 23.3 L 67.7 21.7 L 69.0 19.4 L 67.8 17.8 L 66.3 17.0 L 64.6 16.7 L 63.6 17.4 L 62.5 19.3 L 61.6 19.5 L 60.0 18.0 L 58.6 17.6 L 57.9 15.0 L 56.3 15.1 L 55.2 15.8 L 53.2 15.2 L 52.9 14.5 L 53.2 13.7 L 56.8 12.7 L 58.1 10.4 L 56.7 8.8 L 54.5 7.3 L 54.1 5.8 L 53.1 4.1 L 50.0 2.1 L 47.9 1.3 L 45.6 1.0 L 39.9 2.2 L 38.8 3.1 L 39.1 5.8 L 38.1 7.2 L 36.7 7.0 L 35.3 5.0 L 34.3 4.4 L 31.5 5.5 L 30.1 6.8 L 30.0 7.5 L 32.9 12.1 L 31.6 15.1 L 30.5 15.0 L 27.4 11.8 L 25.9 11.4 L 25.3 12.0 L 25.9 14.8 L 25.4 15.7 L 24.4 15.9 L 22.8 15.0 L 21.8 12.9 L 21.3 12.6 L 17.2 14.4 L 14.0 16.8 L 13.7 17.5 L 14.3 19.5 L 13.7 21.1 L 13.1 21.5 L 11.9 21.5 L 10.1 23.0 L 9.5 24.5 L 7.9 26.0 L 7.0 27.6 L 7.5 29.0 L 9.6 30.2 L 9.9 32.4 L 9.6 33.5 L 8.6 34.8 L 7.0 34.9 L 5.4 35.8 L 4.8 36.7 L 1.5 38.5 L 1.0 40.1 Z" fill="none" stroke="#8c6d2c" stroke-opacity=".75" stroke-width="1" vector-effect="non-scaling-stroke"/>'+
+    '<rect x="27.0" y="17.9" width="9" height="9" fill="#a0522d"/><rect x="17.9" y="41.4" width="9" height="9" fill="#8c6d2c"/><rect x="36.1" y="56.7" width="9" height="9" fill="#5a6b3a"/><rect x="26.3" y="77.1" width="9" height="9" fill="#a0522d"/></svg>';
 }
 function nextFact(){
   if(!FACTS||!FACTS.length) return null;
@@ -3999,7 +4044,183 @@ function pdf(center){
   return {file:new File([bytes],name,{type:'application/pdf'}),
           wmm:Math.round(got.w/72*25.4), hmm:Math.round(got.h/72*25.4), bytes:bytes.length};
 }
-return {size:sizeOf, pdf:pdf};
+
+/* ================= Familietavlen =================
+   Portet ORDRET fra den laaste proeveflade 14494baa (version 1796275106-2c14).
+   Laast opsaetning: overskrift B, avatarer til, aartimaerker til, glyph ⚭,
+   aegtefaelle paa ALLE raekker, linjer FRA, slaegtsfarver til, titel Familietavle.
+   Skriv den ikke om — maaltallet er den godkendte PDF: 3988 x 3100 px. */
+var FBW=180, FGAP=30, FGUT=70, FMARG=84, FBANDW=30, FVGAP=38;
+var FAVK=null;
+/* appens egen yr() giver en STRENG, saa yr(b)+30 blev "185430".
+   Tavlen regner i tal og har derfor sin egen. */
+function fyr(s2){ var m=s2?String(s2).match(/\d{4}/):null; return m?+m[0]:0; }
+function famPool(){ if(FAVK) return FAVK; FAVK={of:[],om:[],yf:[],ym:[]};
+  Object.keys(AVATARS).sort().forEach(function(k){ var g=k.slice(0,2); if(FAVK[g]) FAVK[g].push(k); }); return FAVK; }
+function famHash(s2){ var h=2166136261; for(var i=0;i<s2.length;i++){ h^=s2.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0); }
+/* avatar GENERERES for de 35 uden av — de har et rigtigt portraet, og appen
+   fjerner av, naar et portraet kommer ind. Uden det her stod de blanke. */
+function famAvatar(k,taken){
+  var p=P[k]; if(p.av&&AVATARS[p.av]) return AVATARS[p.av];
+  var pool=famPool(), b=fyr(p.b), young=(b&&(2026-b)<20);
+  var set=(young?'y':'o')+(p.s==='F'?'f':'m'), list=pool[set]||pool.om;
+  if(!list.length) return null;
+  var i=famHash(k)%list.length;
+  for(var n=0;n<list.length;n++){ var key=list[(i+n)%list.length]; if(!taken||!taken[key]){ if(taken)taken[key]=1; return AVATARS[key]; } }
+  return AVATARS[list[i]];
+}
+function famBuild(){
+  var SP={}; UNIONS.forEach(function(u){ (SP[u.a]=SP[u.a]||[]).push(u.b); (SP[u.b]=SP[u.b]||[]).push(u.a); });
+  var G={}, keys=Object.keys(P);
+  function kid(f,m){ return (f||'')+'|'+(m||''); }
+  UNIONS.forEach(function(u){ var a=u.a,b=u.b,id=kid(a,b),alt=kid(b,a);
+    if(!G[id]&&!G[alt]) G[id]={f:a,m:b,kids:[],union:true}; });
+  keys.forEach(function(k){ var p=P[k]; if(!p.f&&!p.m) return;
+    var f=p.f,m=p.m,g=null;
+    if((f&&!m)||(m&&!f)){ var only=f||m, ms=SP[only]||[];
+      if(ms.length===1){ g=G[kid(only,ms[0])]||G[kid(ms[0],only)]||null; } }
+    if(!g){ var id=kid(f,m), alt=kid(m,f); g=G[id]||G[alt]; if(!g) g=G[id]={f:f,m:m,kids:[]}; }
+    g.kids.push(k); });
+  var blocks=Object.keys(G).map(function(id){ var g=G[id]; g.id=id;
+    g.kids.sort(function(a,b){ return (fyr(P[a].b)||9999)-(fyr(P[b].b)||9999); }); return g; });
+  var childOf={}; blocks.forEach(function(g,i){ g.kids.forEach(function(k){ childOf[k]=i; }); });
+  blocks.forEach(function(g){
+    var ys=g.kids.map(function(k){ return fyr(P[k].b); }).filter(Boolean);
+    if(ys.length){ g.base=Math.min.apply(null,ys); return; }
+    [g.f,g.m].forEach(function(x){ if(g.base==null&&x&&fyr(P[x].b)) g.base=fyr(P[x].b)+30; });
+    if(g.base!=null) return;
+    [g.f,g.m].forEach(function(x){ if(g.base==null&&x&&SP[x]) SP[x].forEach(function(s2){ if(g.base==null&&fyr(P[s2].b)) g.base=fyr(P[s2].b)+30; }); }); });
+  blocks.forEach(function(g){ if(g.base!=null) g.band=Math.floor(g.base/FBANDW)*FBANDW; });
+  var adj={};
+  keys.forEach(function(k){ adj[k]=adj[k]||{};
+    [P[k].f,P[k].m].forEach(function(par){ if(par){ adj[k][par]=1; (adj[par]=adj[par]||{})[k]=1; } }); });
+  var comp={}, sizes=[], ci=0;
+  keys.forEach(function(k){ if(comp[k]!=null) return;
+    var st=[k], n=0; comp[k]=ci;
+    while(st.length){ var x=st.pop(); n++;
+      Object.keys(adj[x]||{}).forEach(function(y){ if(comp[y]==null){ comp[y]=ci; st.push(y); } }); }
+    sizes.push({i:ci,n:n}); ci++; });
+  sizes.sort(function(a,b){ return b.n-a.n; });
+  var cA=sizes[0]?sizes[0].i:-1, cB=sizes[1]?sizes[1].i:-1, SIDE={};
+  keys.forEach(function(k){ SIDE[k]= comp[k]===cA?'A':(comp[k]===cB?'B':null); });
+  for(var pz=0;pz<4;pz++) keys.forEach(function(k){ if(SIDE[k]) return;
+    (SP[k]||[]).forEach(function(s2){ if(!SIDE[k]&&SIDE[s2]) SIDE[k]=SIDE[s2]; }); });
+  for(var pz2=0;pz2<4;pz2++) keys.forEach(function(k){ if(SIDE[k]) return;
+    keys.forEach(function(o){ if(!SIDE[k]&&comp[o]===comp[k]&&SIDE[o]) SIDE[k]=SIDE[o]; }); });
+  var couple={}; blocks.forEach(function(g){ if(g.f&&g.m) couple[[g.f,g.m].sort().join('|')]=1; });
+  var headerOf={}, spouseIn={};
+  blocks.forEach(function(g,i){
+    [g.f,g.m].forEach(function(x){ if(x&&headerOf[x]==null) headerOf[x]=i; });
+    g.kids.forEach(function(k){ (SP[k]||[]).forEach(function(s2){
+      if(childOf[s2]==null&&spouseIn[s2]==null) spouseIn[s2]=i; }); }); });
+  for(var pass=0;pass<8;pass++) blocks.forEach(function(g){
+    if(g.band!=null) return;
+    var c=null, at=function(i,d){ if(c==null&&i!=null&&blocks[i].band!=null) c=blocks[i].band+d; };
+    [g.f,g.m].forEach(function(x){ if(x){ at(childOf[x],FBANDW); at(spouseIn[x],FBANDW); } });
+    g.kids.forEach(function(k){ at(headerOf[k],-FBANDW); at(spouseIn[k],0); });
+    if(c!=null) g.band=Math.floor(c/FBANDW)*FBANDW; });
+  var fallback=Math.max.apply(null,blocks.map(function(g){ return g.band||0; }));
+  blocks.forEach(function(g){ if(g.band==null){ g.band=fallback; g.guessed=true; } });
+  var bands=[]; blocks.forEach(function(g){ if(bands.indexOf(g.band)<0) bands.push(g.band); });
+  bands.sort(function(a,b){ return a-b; });
+  var byBand={}; bands.forEach(function(b){ byBand[b]=blocks.filter(function(g){ return g.band===b; }); });
+  var parentsOf={}, kidsOf={};
+  blocks.forEach(function(g,i){ parentsOf[i]=[]; kidsOf[i]=kidsOf[i]||[];
+    [g.f,g.m].forEach(function(x){ var pi=childOf[x]; if(pi!=null&&pi!==i){ parentsOf[i].push(pi); (kidsOf[pi]=kidsOf[pi]||[]).push(i); } }); });
+  bands.forEach(function(b){ byBand[b].forEach(function(g,i){ g.slot=i; }); });
+  var COLS=Math.max.apply(null,bands.map(function(b){ return byBand[b].length; }));
+  function offOf(b){ return (COLS-byBand[b].length)*(FBW+FGAP)/2; }
+  function xposOf(g){ return offOf(g.band)+g.slot*(FBW+FGAP); }
+  function sweep(src){
+    var order=src==='down'?bands:bands.slice().reverse();
+    order.forEach(function(b){
+      var arr=byBand[b], off=offOf(b);
+      arr.forEach(function(g){
+        var rel=(src==='down'?parentsOf:kidsOf)[g.i]||[];
+        var xs=rel.map(function(i){ return xposOf(blocks[i]); });
+        g.bary=xs.length?xs.reduce(function(a,c){return a+c;},0)/xs.length-off:xposOf(g)-off; });
+      arr.sort(function(a,b2){ return a.bary-b2.bary||a.slot-b2.slot; });
+      arr.forEach(function(g,i){ g.slot=i; }); }); }
+  blocks.forEach(function(g,i){ g.i=i; });
+  for(var it=0;it<6;it++){ sweep('down'); sweep('up'); }
+  sweep('down');
+  return {blocks:blocks,bands:bands,byBand:byBand,childOf:childOf,SP:SP,taken:{},couple:couple,SIDE:SIDE};
+}
+function famRow(k,M,blockId){
+  var p=P[k], h='<div class="ft-row">';
+  var a=famAvatar(k,M.taken[blockId]||(M.taken[blockId]={}));
+  h+='<span class="ft-av">'+(a?'<img alt="" src="'+a+'">':'')+'</span>';
+  var y=years(p), partners=(M.SP[k]||[]);
+  var tail=(y?' ('+y+')':'')+(partners.length?' ⚭ '+partners.map(function(s){ return esc(P[s].n); }).join(' og '):'');
+  h+='<span><span class="ft-nm">'+esc(p.n)+'</span>'+(tail?'<span class="ft-yr">'+tail+'</span>':'');
+  return h+'</span></div>';
+}
+function famScaffold(){
+  var r=aEl('div','ana');
+  r.style.cssText='position:fixed;left:-20000px;top:0;z-index:-1;'+
+    '--a-paper:#ffffff;--a-card:#fbfcfa;--a-ink:#1d221e;--a-muted:#5d665f;--a-line:#c9d0c7;'+
+    '--a-far:#2c5c4e;--a-mor:#7b3854;--a-ghost:#98a198;'+
+    'background:var(--a-paper);color:var(--a-ink);font-family:var(--f-ui);padding:0;box-sizing:border-box';
+  var sh=aEl('div','ft-sheet'); r.appendChild(sh);
+  document.body.appendChild(r);
+  return {root:r,sheet:sh};
+}
+function famRender(){
+  if(ROOT){ ROOT.remove(); ROOT=null; }
+  var sc=famScaffold(); ROOT=sc.root;
+  var sheet=sc.sheet, M=famBuild();
+  var hdr=aEl('div','ft-hdr');
+  hdr.innerHTML='<div class="a-head"><div class="a-titles">'+
+    '<h2 class="a-h1"></h2><p class="a-stats"></p></div>'+
+    '<div class="a-brand"><div class="a-bl">slægten</div><div class="a-bt">altid i lommen</div>'+
+    '<div class="a-bs"><i></i><i></i><i></i><i></i></div></div></div>';
+  sheet.appendChild(hdr);
+  var cols=Math.max.apply(null,M.bands.map(function(b){ return M.byBand[b].length; }));
+  var CW=FGUT+cols*(FBW+FGAP)-FGAP, W=FMARG*2+CW;
+  M.blocks.forEach(function(g){
+    var d=aEl('div','ft-blk');
+    var ss={}; [g.f,g.m].concat(g.kids).forEach(function(x){ if(x&&M.SIDE[x]) ss[M.SIDE[x]]=1; });
+    var kk=Object.keys(ss);
+    d.className+= kk.length>1?' ft-sideM':(kk[0]==='B'?' ft-sideB':'');
+    var nm=[g.f,g.m].filter(Boolean).map(function(x){ return esc(P[x].n); });
+    d.innerHTML='<p class="ft-bh">'+(nm.join(' ⚭ ')||'ukendte forældre')+'</p>'+
+      g.kids.map(function(k){ return famRow(k,M,g.id); }).join('');
+    sheet.appendChild(d); g.el=d; });
+  hdr.style.width=CW+'px'; hdr.style.left=FMARG+'px'; hdr.style.top=FMARG+'px';
+  hdr.querySelector('.a-h1').textContent='Familietavle';
+  hdr.querySelector('.a-stats').textContent=
+    Object.keys(P).length+' personer · '+M.blocks.length+' familier · '+M.bands.length+' generationer';
+  var y=FMARG+hdr.offsetHeight+72;
+  M.bands.forEach(function(b){
+    var arr=M.byBand[b], hmax=0;
+    arr.forEach(function(g){ hmax=Math.max(hmax,g.el.offsetHeight); });
+    var off=Math.round((cols-arr.length)*(FBW+FGAP)/2);
+    arr.forEach(function(g){ g.x=FMARG+FGUT+off+g.slot*(FBW+FGAP); g.y=y;
+      g.el.style.left=g.x+'px'; g.el.style.top=g.y+'px'; });
+    var L=aEl('div','ft-band',b+'–'+(b+29));
+    L.style.left=FMARG+'px'; L.style.top=(y+4)+'px'; L.style.width=(FGUT-12)+'px'; sheet.appendChild(L);
+    var rl=aEl('div','ft-rule'); rl.style.top=(y-FVGAP/2)+'px'; rl.style.left=FMARG+'px'; rl.style.width=CW+'px'; sheet.appendChild(rl);
+    y+=hmax+FVGAP; });
+  var H=y+46+FMARG;
+  var fo=aEl('p','a-foot',KILDER);
+  fo.style.cssText+=';position:absolute;left:'+FMARG+'px;width:'+CW+'px;top:'+(y+18)+'px';
+  sheet.appendChild(fo);
+  sheet.style.width=W+'px'; sheet.style.height=H+'px';
+  return {w:W,h:H,blocks:M.blocks.length,bands:M.bands.length,people:Object.keys(P).length};
+}
+function famSize(){
+  var d=famRender(), mm=25.4/96;
+  ROOT.remove(); ROOT=null;
+  return {wmm:Math.round(d.w*mm),hmm:Math.round(d.h*mm),blocks:d.blocks,bands:d.bands,people:d.people};
+}
+function famPdf(){
+  famRender();
+  var got=collect(ROOT), bytes=assemble(got);
+  ROOT.remove(); ROOT=null;
+  return {file:new File([bytes],'Familietavle.pdf',{type:'application/pdf'}),
+          wmm:Math.round(got.w/72*25.4), hmm:Math.round(got.h/72*25.4), bytes:bytes.length};
+}
+return {size:sizeOf, pdf:pdf, famSize:famSize, famPdf:famPdf};
 })();
 
 var ANAWHO=null, ANAPOV=null;
@@ -4037,6 +4258,24 @@ function anaDownload(f){
   var u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },5000);
 }
+function famRefresh(){
+  if(!VER||!Object.keys(P).length) return;
+  try{ var s=ANA.famSize();
+    $('#famMsg').textContent='PDF · '+s.wmm+' × '+s.hmm+' mm · '+s.people+' personer, '+s.blocks+' familier.';
+  }catch(e){ $('#famMsg').textContent=''; }
+}
+$('#famGet').addEventListener('click',function(){
+  var b=this; b.disabled=true;
+  try{
+    var r=ANA.famPdf();
+    $('#famMsg').textContent='PDF, '+anaSize(r.bytes)+' · '+r.wmm+' × '+r.hmm+' mm.';
+    var canFiles=false; try{ canFiles=!!(navigator.canShare&&navigator.canShare({files:[r.file]})); }catch(e){}
+    if((ANDROID||IOS)&&navigator.share&&canFiles)
+      navigator.share({files:[r.file],title:'Familietavle'}).catch(function(e){ if(!e||e.name!=='AbortError') anaDownload(r.file); });
+    else anaDownload(r.file);
+  } catch(e){ $('#famMsg').textContent='Kunne ikke lave familietavlen.'; }
+  finally{ b.disabled=false; }
+});
 $('#anaWho').addEventListener('change',anaRefresh);
 $('#anaGet').addEventListener('click',function(){
   var who=$('#anaWho').value; if(!P[who]) return;
