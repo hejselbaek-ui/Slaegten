@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MOkqp3RcgK/OtIN79WkUZFCg0lNjv45CGS6OB+Vjx+8=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MjjpSddVX6N+t3wJQXRvTmXQqF1Fzf0TS0HtS7OhqmY=' 'sha256-U+qMQiTsrAItdgeU2Sq1+JqmxgA/uvzhk15NoQBwvYY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
@@ -1061,7 +1061,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
       </div>
       <div class="grp" style="margin-top:26px">
         <h2>familietavlen</h2>
-        <p class="pfnote">Familietavlen samler hele slægten på ét ark. Hver familie har sin egen boks med forældrene som overskrift og børnene under, og boksene står efter fødeårti, så tiden læses oppefra og ned. Ingen fotografier — hver person har sin tegning, så tavlen ikke bliver forældet, hver gang der kommer et nyt billede.</p>
+        <p class="pfnote">Familietavlen samler hele slægten på ét ark. Hver familie har sin egen boks med forældrene som overskrift og børnene under. Boksene står generation for generation, så tiden læses oppefra og ned — det er familien, der får sin plads, ikke den enkelte. Ingen fotografier — hver person har sin tegning, så tavlen ikke bliver forældet, hver gang der kommer et nyt billede.</p>
         <button class="primarybtn" type="button" id="famGet">hent familietavlen</button>
         <p class="pfnote" id="famMsg" role="status"></p>
       </div>
@@ -1776,7 +1776,7 @@ function renderRail(g){
 var APP_VERSION='2.22';
 var ADMIN='Bo Hejselbæk';
 var CHANGELOG=[
-  {v:'2.22',d:'2026-12-07',t:'2026-12-07T14:26:23Z',items:['Den store familieplakat som PDF er gået på pension. Tre en halv meter var i overkanten, selv for os. En familietavle er trådt ind i stedet: hele slægten på ét ark, hver familie i sin egen boks, ordnet efter hvornår folk kom til verden. Alle er stadig med. Nu fylder familien bare mindre. Andre opdateringer i appen; når du søger i den lange navneliste, kan du både indtaste et navn og springe gennem alfabetet ved hjælp af bogstavboksene. Pauseskærmen har fået lidt flere fakta at undre sig over']},
+  {v:'2.22',d:'2026-12-07',t:'2026-12-07T14:26:23Z',items:['Den store familieplakat som PDF er gået på pension. Tre en halv meter var i overkanten, selv for os. En familietavle er trådt ind i stedet: hele slægten på ét ark, hver familie i sin egen boks, ordnet generation for generation. Alle er stadig med. Nu fylder familien bare mindre. Andre opdateringer i appen; når du søger i den lange navneliste, kan du både indtaste et navn og springe gennem alfabetet ved hjælp af bogstavboksene. Pauseskærmen har fået lidt flere fakta at undre sig over']},
   {v:'2.21',d:'2026-12-01',t:'2026-12-01T11:51:00Z',items:['Flere af os glemmer hurtigt. Der er nu lavet bevægelse mellem siderne, når du klikker på et kort i slægten eller den alfabetiske liste. Det hjælper med at huske, hvor du kommer fra, og hvad du har klikket på. Notat om personens erhverv ved siden af billedet er fjernet. Det fyldte for meget og så vigtigt er det måske heller ikke. Kig i detaljer-afsnittet, hvis du vil vide mere om fætteren. I pauseskærmen kan du nu vælge at se slægten i baggrunden som fotomosaik i stedet for navne. Ser fedt ud, men kan godt blive for meget. Slå fotomosaik til og fra under indstillinger. Alt andet er det samme']},
   {v:'2.20',d:'2026-11-23',t:'2026-11-23T15:08:32Z',items:['Tomme pladser sagde ‘Ikke i træet endnu’ siden begyndelsen. Nu svarer de, når du trykker på et lille +, så du kan sende detaljer ind om far, mor eller søskende. Træets vogter godkender alt, ellers opstår der kaos. Pauseskærmen viser flere facts. Over and out']},
   {v:'2.19',d:'2026-11-23',t:'2026-11-23T13:11:08Z',items:['Der er travlt under seneste nyt med appopdateringer. Ikke alt er lige interessant. Derfor kan du nu vælge at se alle nyheder, kun nyheder fra træet eller kun fra appen. Når du klikker på fasters billede og ser det i fuld skærm, kunne det give et lille hop. Det er slut nu. På quiz-siden gør jeg opmærksom på, at dit resultat først vises, når Bo er nået igennem køen. Hvis du logger ud af appen, gemmer jeg ikke længere, hvem du havde valgt at se slægten fra. Andre indstillinger bevares. Et lille ⚭ er tilføjet alle bryllupsdatoer. Uden ⚭ var det jo bare datoer. Det var vist det vigtigste']},
